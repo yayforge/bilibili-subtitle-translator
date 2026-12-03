@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Configurações — Bilibili Subtitle Translator</title>
+    <link rel="stylesheet" href="./options.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="page-header">
+        <div class="title-group">
+          <div class="logo">CC</div>
+          <div>
+            <h1>Bilibili Subtitle Translator</h1>
+            <p>Configurações de motores de tradução, aparência e cache local</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span class="save-badge" id="saveBadge">Salvo</span>
+          <button type="button" class="btn secondary" id="resetBtn">Restaurar padrões</button>
+        </div>
+      </header>
+
+      <div class="grid">
+        <!-- Left column: Translation Providers -->
+        <section class="panel">
+          <h2>1. Motor de Tradução</h2>
+          <p class="desc">
+            O Google Translate gratuito funciona imediatamente sem chave. Para traduções ainda mais
+            naturais de gírias chinesas, configure Gemini, OpenAI (ou Ollama local) ou DeepL.
+            Todas as chaves ficam salvas apenas localmente no seu navegador.
+          </p>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="providerId">Provedor ativo</label>
+              <select id="providerId">
+                <option value="google-free">Google Translate (Gratuito, sem chave)</option>
+                <option value="gemini">Google Gemini API</option>
+                <option value="openai">OpenAI / Compatível (Ollama, DeepSeek, Groq)</option>
+                <option value="deepl">DeepL API (Free ou Pro)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="targetLang">Idioma padrão de tradução</label>
+              <select id="targetLang"></select>
+            </div>
+          </div>
+
+          <div class="provider-box" data-provider="google-free">
+            <h3>Google Translate (Gratuito)</h3>
+            <p class="hint">
+              Nenhuma configuração necessária. Usa lotes inteligentes com cache local para evitar
+              bloqueios por limite de taxa.
+            </p>
+          </div>
+
+          <div class="provider-box" data-provider="gemini">
+            <h3>Google Gemini API</h3>
+            <div class="field">
+              <label for="geminiApiKey">Gemini API Key</label>
+              <input type="password" id="geminiApiKey" placeholder="AIza..." autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="geminiModel">Modelo</label>
+              <input type="text" id="geminiModel" placeholder="gemini-2.5-flash" />
+            </div>
+          </div>
+
+          <div class="provider-box" data-provider="openai">
+            <h3>OpenAI / Compatível (DeepSeek, Groq, Ollama Local)</h3>
+            <div class="field">
+              <label for="openaiBaseUrl">Base URL</label>
+              <input
+                type="url"
+                id="openaiBaseUrl"
+                placeholder="https://api.openai.com/v1 ou http://localhost:11434/v1"
+              />
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="openaiModel">Modelo de texto/visão</label>
+                <input type="text" id="openaiModel" placeholder="gpt-4o-mini" />
+              </div>
+              <div class="field">
+                <label for="whisperModel">Modelo de áudio (Whisper)</label>
+                <input type="text" id="whisperModel" placeholder="whisper-1" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="openaiApiKey">API Key (opcional para Ollama/Whisper local)</label>
+              <input type="password" id="openaiApiKey" placeholder="sk-..." autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="provider-box" data-provider="deepl">
+            <h3>DeepL API</h3>
+            <div class="field">
+              <label for="deeplApiKey">DeepL Auth Key (detecta Free `:fx` ou Pro automaticamente)</label>
+              <input type="password" id="deeplApiKey" placeholder="xxxx-xxxx:fx" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="customGlossary">Glossário / Regras opcionais (para Gemini e OpenAI)</label>
+            <textarea
+              id="customGlossary"
+              rows="3"
+              placeholder="Ex.: Manter nomes de personagens em inglês; traduzir UP主 como 'criador'."
+            ></textarea>
+          </div>
+
+          <div class="test-bar">
+            <button type="button" class="btn primary" id="testProviderBtn">
+              ⚡ Testar Conexão
+            </button>
+            <div class="test-result" id="testResult"></div>
+          </div>
+        </section>
+
+        <!-- Right column: Appearance & Cache -->
+        <section class="panel">
+          <h2>2. Aparência das Legendas</h2>
+
+          <div class="preview-stage" id="previewStage">
+            <div class="preview-sub-wrapper" id="previewWrapper">
+              <div class="preview-cue-box" id="previewCueBox">
+                <span class="preview-line" id="previewLine1"></span>
+                <span class="preview-line" id="previewLine2"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="displayMode">Modo padrão</label>
+              <select id="displayMode">
+                <option value="dual">Legenda Dupla</option>
+                <option value="translated">Apenas Traduzida</option>
+                <option value="original">Apenas Original</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="dualOrder">Ordem na legenda dupla</label>
+              <select id="dualOrder">
+                <option value="translated-first">Tradução em cima, Original embaixo</option>
+                <option value="original-first">Original em cima, Tradução embaixo</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="fontSize">Tamanho principal: <strong id="fontSizeOut">22px</strong></label>
+              <input type="range" id="fontSize" min="14" max="42" step="1" />
+            </div>
+            <div class="field">
+              <label for="secondaryScale">Escala 2ª linha: <strong id="secondaryScaleOut">80%</strong></label>
+              <input type="range" id="secondaryScale" min="65" max="100" step="5" />
+            </div>
+          </div>
+
+          <div class="form-row colors-row">
+            <div class="field">
+              <label for="translatedColor">Cor tradução</label>
+              <input type="color" id="translatedColor" />
+            </div>
+            <div class="field">
+              <label for="originalColor">Cor original</label>
+              <input type="color" id="originalColor" />
+            </div>
+            <div class="field">
+              <label for="backgroundColor">Cor fundo</label>
+              <input type="color" id="backgroundColor" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="backgroundOpacity">Opacidade fundo: <strong id="bgOpacityOut">68%</strong></label>
+              <input type="range" id="backgroundOpacity" min="0" max="100" step="2" />
+            </div>
+            <div class="field">
+              <label for="bottomOffsetPercent">Altura do rodapé: <strong id="bottomOffsetOut">10%</strong></label>
+              <input type="range" id="bottomOffsetPercent" min="2" max="75" step="1" />
+            </div>
+          </div>
+
+          <div class="checkbox-list">
+            <label class="checkbox-item">
+              <input type="checkbox" id="hideNativeSubtitles" />
+              <span>Ocultar legenda nativa do player do Bilibili quando a extensão estiver ativa</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" id="textShadow" />
+              <span>Ativar sombra/contorno no texto para melhor leitura em cenas claras</span>
+            </label>
+          </div>
+
+          <hr class="divider" />
+
+          <h2>3. Vídeos sem CC: Legenda Queimada (Hardsub) &amp; Áudio ao Vivo</h2>
+          <p class="desc">
+            Para vídeos que só têm legenda desenhada na imagem (como tutoriais do Bilibili) ou
+            apenas áudio falado. No modo <strong>Automático</strong>, o Hardsub usa Gemini se houver
+            chave configurada, ou cai para o <strong>OCR Local gratuito</strong> no navegador.
+          </p>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="hardsubEngine">Motor de Leitura na Tela (Hardsub)</label>
+              <select id="hardsubEngine">
+                <option value="auto">Automático (Gemini → OpenAI → OCR Local Grátis)</option>
+                <option value="local-ocr">OCR Local no Navegador (100% Grátis, sem chave)</option>
+                <option value="gemini">Gemini Vision (Mais rápido e preciso)</option>
+                <option value="openai">OpenAI / Ollama Vision</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ocrLang">Idioma do OCR Local</label>
+              <select id="ocrLang">
+                <option value="chi_sim">Chinês Simplificado (chi_sim)</option>
+                <option value="chi_sim+eng">Chinês + Inglês (chi_sim+eng)</option>
+                <option value="jpn">Japonês (jpn)</option>
+                <option value="eng">Inglês (eng)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="regionTop">Área Hardsub — Topo: <strong id="regionTopOut">77%</strong></label>
+              <input type="range" id="regionTop" min="45" max="88" step="1" />
+            </div>
+            <div class="field">
+              <label for="regionHeight">Área Hardsub — Altura: <strong id="regionHeightOut">19%</strong></label>
+              <input type="range" id="regionHeight" min="10" max="38" step="1" />
+            </div>
+          </div>
+
+          <label class="checkbox-item">
+            <input type="checkbox" id="showCaptureBox" />
+            <span>Mostrar caixa azul guia da área de captura durante o modo "Ler Tela"</span>
+          </label>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="audioEngine">Motor de Áudio ao Vivo</label>
+              <select id="audioEngine">
+                <option value="auto">Automático (Gemini Audio → Whisper)</option>
+                <option value="gemini">Gemini Audio (Transcrição + Tradução direta)</option>
+                <option value="openai-whisper">OpenAI Whisper / Servidor local</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="audioChunkSeconds">Bloco de áudio: <strong id="audioChunkOut">4s</strong></label>
+              <input type="range" id="audioChunkSeconds" min="3" max="8" step="1" />
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <h2>4. Cache Local de Traduções</h2>
+          <div class="cache-row">
+            <div class="cache-stats" id="cacheStats">Carregando estatísticas...</div>
+            <button type="button" class="btn danger" id="clearCacheBtn">Limpar Cache</button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="./options.ts"></script>
+  </body>
+</html>

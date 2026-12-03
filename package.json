@@ -1,0 +1,27 @@
+{
+  "name": "bilibili-subtitle-translator",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Extensão Brave/Chromium (Manifest V3) para tradução de legendas duplas em tempo real no Bilibili (bilibili.com e bilibili.tv).",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "package": "npm run build && node scripts/package-zip.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "icons": "node scripts/generate-icons.mjs"
+  },
+  "dependencies": {
+    "tesseract.js": "^5.1.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.317",
+    "@types/node": "^22.13.10",
+    "jsdom": "^26.0.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.2",
+    "vitest": "^3.0.9"
+  }
+}

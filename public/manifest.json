@@ -1,0 +1,71 @@
+{
+  "manifest_version": 3,
+  "name": "BiliSub — Subtitle Translator for Bilibili",
+  "short_name": "BiliSub",
+  "version": "1.1.0",
+  "description": "Tradutor de legendas duplas em tempo real para Bilibili (CC/IA, legendas queimadas na tela e áudio ao vivo) em Português, Inglês e outros idiomas.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Bilibili Subtitle Translator",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options/options.html",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "tabCapture",
+    "offscreen"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+  },
+  "host_permissions": [
+    "*://*.bilibili.com/*",
+    "*://*.bilibili.tv/*",
+    "*://*.hdslb.com/*",
+    "*://*.bstarstatic.com/*",
+    "https://translate.googleapis.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.openai.com/*",
+    "https://api-free.deepl.com/*",
+    "https://api.deepl.com/*",
+    "https://tessdata.projectnaptha.com/*",
+    "https://cdn.jsdelivr.net/*"
+  ],
+  "optional_host_permissions": [
+    "http://localhost/*",
+    "http://127.0.0.1/*",
+    "https://*/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.bilibili.com/*",
+        "*://*.bilibili.tv/*"
+      ],
+      "js": ["network-hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "*://*.bilibili.com/*",
+        "*://*.bilibili.tv/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

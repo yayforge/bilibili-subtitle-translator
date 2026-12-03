@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bilibili Subtitle Translator</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <div class="popup">
+      <header class="header">
+        <div class="brand">
+          <div class="brand-badge">CC</div>
+          <div>
+            <h1>BiliSub Translator</h1>
+            <p class="subtitle">Bilibili.com &amp; Bilibili.tv</p>
+          </div>
+        </div>
+        <label class="switch" title="Ativar ou desativar legendas (Alt+T)">
+          <input type="checkbox" id="enabledToggle" />
+          <span class="slider"></span>
+        </label>
+      </header>
+
+      <section class="card status-card" id="statusCard">
+        <div class="status-row">
+          <span class="status-dot" id="statusDot"></span>
+          <span class="status-msg" id="statusMsg">Verificando aba atual...</span>
+          <button class="icon-btn" id="refreshBtn" title="Recarregar legendas">↻</button>
+        </div>
+        <div class="progress-wrap hidden" id="progressWrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="video-meta hidden" id="videoMeta"></div>
+      </section>
+
+      <section class="card controls-card">
+        <div class="field">
+          <label>Fonte da legenda <span class="hint">(Alt+H p/ Hardsub)</span></label>
+          <div class="segmented" id="liveModeSegmented">
+            <button type="button" data-live="cc">CC / IA</button>
+            <button type="button" data-live="hardsub">Ler Tela</button>
+            <button type="button" data-live="audio">Áudio Vivo</button>
+          </div>
+          <label class="inline-check hidden" id="captureBoxToggleWrap">
+            <input type="checkbox" id="showCaptureBoxToggle" />
+            <span>Mostrar caixa azul da área de leitura no vídeo</span>
+          </label>
+          <p class="inline-note hidden" id="liveErrorNote"></p>
+        </div>
+
+        <div class="field" id="trackField">
+          <label for="trackSelect">Faixa CC/IA detectada</label>
+          <select id="trackSelect" disabled>
+            <option value="">Nenhuma faixa detectada</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="targetLangSelect">Traduzir para</label>
+            <select id="targetLangSelect"></select>
+          </div>
+
+          <div class="field">
+            <label for="providerSelect">Motor de texto</label>
+            <select id="providerSelect">
+              <option value="google-free">Google (Grátis)</option>
+              <option value="gemini">Gemini API</option>
+              <option value="openai">OpenAI / Ollama</option>
+              <option value="deepl">DeepL API</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Modo de exibição <span class="hint">(Alt+D)</span></label>
+          <div class="segmented" id="modeSegmented">
+            <button type="button" data-mode="dual">Dupla</button>
+            <button type="button" data-mode="translated">Só Tradução</button>
+            <button type="button" data-mode="original">Só Original</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="range-header">
+            <label for="fontSizeRange">Tamanho da fonte</label>
+            <span id="fontSizeVal">22px</span>
+          </div>
+          <input type="range" id="fontSizeRange" min="14" max="42" step="1" />
+        </div>
+
+        <div class="field">
+          <div class="range-header">
+            <label for="bgOpacityRange">Opacidade do fundo</label>
+            <span id="bgOpacityVal">68%</span>
+          </div>
+          <input type="range" id="bgOpacityRange" min="0" max="100" step="2" />
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="export-group">
+          <button type="button" class="btn secondary" id="exportSrtBtn" disabled>
+            Baixar .SRT
+          </button>
+          <button type="button" class="btn secondary" id="exportVttBtn" disabled>
+            Baixar .VTT
+          </button>
+        </div>
+        <button type="button" class="btn primary" id="openOptionsBtn">
+          ⚙ Configurações, Hardsub &amp; APIs
+        </button>
+      </footer>
+    </div>
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>
