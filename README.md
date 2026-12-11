@@ -1,76 +1,78 @@
-# BiliSub — Tradutor de Legendas para Bilibili (Brave / Chromium)
+# BiliSub — Subtitle Translator for Bilibili (Brave / Chromium)
 
-Extensão **Manifest V3** gratuita e *open source* para **Brave** (e demais navegadores Chromium como Chrome, Edge, Vivaldi e Opera) que traduz legendas em tempo real no **`bilibili.com`** e **`bilibili.tv`** para **Português (Brasil)**, **Inglês**, **Espanhol** e outros idiomas.
+A free and *open source* **Manifest V3** extension for **Brave** (and other Chromium browsers such as Chrome, Edge, Vivaldi and Opera) that translates subtitles in real time on **`bilibili.com`** and **`bilibili.tv`** into **Portuguese (Brazil)**, **English**, **Spanish** and other languages.
 
-> Projeto independente, sem afiliação com a Bilibili Inc.
-
----
-
-## Principais Recursos
-
-- **3 modos de legenda no mesmo player**:
-  1. **CC / IA (Automático)**: captura legendas oficiais e geradas por IA (`ai-zh`) do `bilibili.com` e `bilibili.tv` via *Network Hook* + fallback com assinatura **WBI** e observador de legendas nativas no DOM.
-  2. **Ler Tela (Hardsub)**: para vídeos chineses com legenda queimada diretamente na imagem (sem faixa CC). Detecta mudança de pixels na faixa inferior do vídeo e lê/traduz usando **OCR Local gratuito no navegador (Tesseract.js WASM)**, **Gemini Vision** ou **OpenAI / Ollama Vision**.
-  3. **Áudio ao Vivo (`tabCapture`)**: captura o áudio da aba em blocos WAV de 16kHz (com detecção de silêncio e mantendo o som normal do vídeo) e transcreve/traduz via **Gemini Audio** ou **OpenAI / Whisper local**.
-- **Motor de tradução híbrido**:
-  - **Google Translate gratuito** (padrão sem chave de API, com agrupamento em lotes e cache local em IndexedDB).
-  - **Google Gemini API** (saída JSON estruturada + glossário customizado).
-  - **OpenAI / Compatível** (suporta OpenAI, DeepSeek, Groq e **Ollama local** em `http://localhost:11434/v1`).
-  - **DeepL API** (detecta automaticamente chaves Free `:fx` e Pro).
-- **Overlay isolado em Shadow DOM**: legenda dupla ou simples, personalização de fonte/cores/opacidade, arraste vertical sobre o player, suporte a tela cheia (*fullscreen*), ocultação opcional da legenda nativa e exportação para **`.srt`** e **`.vtt`**.
-- **Compatível com Brave Shields**: todas as requisições externas passam pelo *Background Service Worker*.
+> Independent project, not affiliated with Bilibili Inc.
 
 ---
 
-## Instalação no Brave (ou Chrome/Edge)
+## Main Features
 
-### Opção 1 — Baixar pronto em Releases (mais fácil)
-1. Acesse a aba **[Releases](../../releases)** deste repositório e baixe o arquivo `bilibili-subtitle-translator-v1.1.0.zip`.
-2. Descompacte o `.zip` em uma pasta fixa no seu computador.
-3. No Brave, abra **`brave://extensions`**.
-4. Ative o **Modo do desenvolvedor** (canto superior direito).
-5. Clique em **Carregar sem compactação** (*Load unpacked*) e selecione a pasta descompactada.
+- **3 subtitle modes in the same player**:
+  1. **CC / AI (Automatic)**: captures official and AI-generated (`ai-zh`) subtitles from `bilibili.com` and `bilibili.tv` through a *Network Hook*, with a fallback using **WBI** signing and an observer for native subtitles in the DOM.
+  2. **Read Screen (Hardsub)**: for Chinese videos with subtitles burned into the picture (no CC track). Detects pixel changes in the bottom strip of the video and reads/translates them using **free Local OCR in the browser (Tesseract.js WASM)**, **Gemini Vision** or **OpenAI / Ollama Vision**.
+  3. **Live Audio (`tabCapture`)**: captures the tab's audio in 16kHz WAV chunks (with silence detection, while keeping the video's normal sound) and transcribes/translates it via **Gemini Audio** or **OpenAI / local Whisper**.
+- **Hybrid translation engine**:
+  - **Free Google Translate** (default, no API key, with batching and a local IndexedDB cache).
+  - **Google Gemini API** (structured JSON output + custom glossary).
+  - **OpenAI / Compatible** (supports OpenAI, DeepSeek, Groq and **local Ollama** at `http://localhost:11434/v1`).
+  - **DeepL API** (automatically detects Free `:fx` and Pro keys).
+- **Overlay isolated in Shadow DOM**: dual or single subtitles, font/colour/opacity customisation, vertical dragging over the player, *fullscreen* support, optional hiding of the native subtitles, and export to **`.srt`** and **`.vtt`**.
+- **Compatible with Brave Shields**: every external request goes through the *Background Service Worker*.
 
-### Opção 2 — Compilar do código-fonte
+> The extension's interface is currently in Portuguese. The original button names are shown below in `code`, with their meaning in English.
+
+---
+
+## Installing in Brave (or Chrome/Edge)
+
+### Option 1 — Download a ready build from Releases (easiest)
+1. Go to the **[Releases](../../releases)** tab of this repository and download `bilibili-subtitle-translator-v1.1.0.zip`.
+2. Unzip the `.zip` into a permanent folder on your computer.
+3. In Brave, open **`brave://extensions`**.
+4. Turn on **Developer mode** (top right corner).
+5. Click **Load unpacked** and select the unzipped folder.
+
+### Option 2 — Build from source
 ```bash
 git clone https://github.com/yay99857/bilibili-subtitle-translator.git
 cd bilibili-subtitle-translator
 npm install
 npm run build
 ```
-Depois carregue a pasta **`dist/`** em `brave://extensions` (Modo do desenvolvedor → Carregar sem compactação).
+Then load the **`dist/`** folder in `brave://extensions` (Developer mode → Load unpacked).
 
 ---
 
-## Como usar
+## How to use
 
-- **Vídeos com legenda CC/IA**: basta abrir o vídeo (no `bilibili.com`, estar logado libera faixas automáticas `ai-zh`). A legenda traduzida entra automaticamente.
-- **Vídeos sem CC/IA (legenda queimada / *hardsub*)**: clique em **`Ler Tela`** no canto superior direito do player (ou abra o popup → **`Ler Tela`**, ou pressione **`Alt+H`**).
-  - Funciona **sem nenhuma chave de API** via OCR Local (na 1ª vez baixa o dicionário `chi_sim` e guarda em cache).
-  - Para máxima velocidade e precisão (e para habilitar **`Áudio Vivo`**), cole sua chave gratuita da **Gemini API** (Google AI Studio) ou configure **OpenAI / Ollama local** em **Configurações**.
+- **Videos with CC/AI subtitles**: just open the video (on `bilibili.com`, being logged in unlocks the automatic `ai-zh` tracks). The translated subtitles come in automatically.
+- **Videos without CC/AI (burned-in subtitles / *hardsub*)**: click **`Ler Tela`** (Read Screen) in the top right corner of the player (or open the popup → **`Ler Tela`**, or press **`Alt+H`**).
+  - Works **without any API key** through Local OCR (the first time, it downloads the `chi_sim` dictionary and caches it).
+  - For the best speed and accuracy (and to enable **`Áudio Vivo`** (Live Audio)), paste your free **Gemini API** key (Google AI Studio) or set up **OpenAI / local Ollama** in **Configurações** (Settings).
 
-### Atalhos de teclado no player
-| Atalho | Ação |
+### Keyboard shortcuts in the player
+| Shortcut | Action |
 | --- | --- |
-| `Alt + T` | Ligar / desligar legendas traduzidas |
-| `Alt + D` | Alternar modo (Dupla → Só Tradução → Só Original) |
-| `Alt + H` | Ligar / desligar modo **Ler Tela (Hardsub)** |
+| `Alt + T` | Turn translated subtitles on / off |
+| `Alt + D` | Switch mode (Dual → Translation only → Original only) |
+| `Alt + H` | Turn **Read Screen (Hardsub)** mode on / off |
 
 ---
 
-## Desenvolvimento e Testes
+## Development and Testing
 
 ```bash
-npm run typecheck   # Checagem estrita TypeScript
-npm run build       # Gera dist/ (Manifest V3 + Offscreen + Tesseract WASM)
-npm test            # Executa a suíte Vitest (27 testes)
-npm run package     # Compila e gera o .zip em release/
-npm run watch       # Rebuild automático durante desenvolvimento
+npm run typecheck   # Strict TypeScript check
+npm run build       # Builds dist/ (Manifest V3 + Offscreen + Tesseract WASM)
+npm test            # Runs the Vitest suite (27 tests)
+npm run package     # Builds and creates the .zip in release/
+npm run watch       # Automatic rebuild during development
 ```
 
 ---
 
-## Privacidade & Licença
+## Privacy & License
 
-- Privacidade: consulte [PRIVACY.md](./PRIVACY.md). Nenhum dado é coletado em servidores próprios.
-- Licença: [MIT](./LICENSE).
+- Privacy: see [PRIVACY.md](./PRIVACY.md). No data is collected on our own servers.
+- License: [MIT](./LICENSE).
